@@ -1,0 +1,18 @@
+# electron-builder config (best-effort POC).
+# Auto-detected by electron-builder when no "build" block exists in package.json.
+# Bundles .next/standalone into Resources/standalone (matches the packaged
+# server.js path resolved in electron/main.js: process.resourcesPath/standalone).
+# mac target is "dir" (plain unsigned .app) to avoid dmg/codesign friction.
+appId: com.maestro.app
+productName: Maestro
+files:
+  - electron/**/*
+  - package.json
+extraResources:
+  - from: .next/standalone
+    to: standalone
+directories:
+  output: dist-electron
+mac:
+  target: dir
+  category: public.app-category.productivity

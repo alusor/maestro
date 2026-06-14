@@ -1,0 +1,65 @@
+{
+  "name": "maestro",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "build:desktop": "next build && node scripts/copy-standalone-assets.mjs",
+    "electron:dev": "concurrently -k -n next,electron \"next dev\" \"wait-on http://localhost:3000 && cross-env ELECTRON_DEV=1 electron .\"",
+    "electron:start": "electron .",
+    "build:dist": "npm run build:desktop && electron-builder --config.directories.output=dist-electron"
+  },
+  "build": {
+    "appId": "com.maestro.app",
+    "productName": "Maestro",
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "standalone"
+      }
+    ],
+    "directories": {
+      "output": "dist-electron"
+    },
+    "mac": {
+      "target": "dir",
+      "category": "public.app-category.productivity"
+    }
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.84",
+    "@ai-sdk/react": "^3.0.206",
+    "@anthropic-ai/sdk": "^0.104.1",
+    "ai": "^6.0.204",
+    "marked": "^18.0.5",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.0.0",
+    "cross-env": "^7.0.3",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wait-on": "^8.0.0"
+  }
+}

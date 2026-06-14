@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f1ea; /* cream canvas */
+  --surface: #ffffff;
+  --surface-muted: #faf8f2;
+  --foreground: #1f2421;
+  --muted: #6f6a60;
+  --border: #e7e2d6;
+  --primary: #0085ff; /* Maestro blue — rgb(0, 133, 255) */
+  --primary-foreground: #ffffff;
+  --accent: #f2746b; /* coral */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
